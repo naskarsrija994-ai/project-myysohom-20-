@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160d20">
+<title>Sohom's Playground 🎮</title>
+<style>
+:root{--bg:#100b18;--panel:#20152b;--pink:#ff6da9;--gold:#ffd47b;--text:#fff3f8;--muted:#c9b5cb;--green:#91e6b1}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#46213e 0,#160e20 45%,#0d0914 100%);color:var(--text);font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+header{text-align:center;padding:35px 15px 22px}
+header .crown{font-size:42px}
+h1{font-size:clamp(32px,8vw,56px);margin:5px 0;color:var(--gold);text-shadow:0 0 24px #ff6da966}
+header p{color:var(--muted);margin:8px auto;max-width:520px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px}
+.pill{background:#ffffff12;border:1px solid #ffffff20;padding:9px 15px;border-radius:30px;font-size:14px}
+main{max-width:900px;margin:auto;padding:10px 15px 55px}
+h2{color:var(--gold)}
+.intro{text-align:center;color:var(--muted);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.game{background:linear-gradient(145deg,#30203c,#1c1428);border:1px solid #ffffff18;border-radius:19px;padding:19px 13px;min-height:150px;text-align:center;cursor:pointer;transition:.2s;color:var(--text)}
+.game:active{transform:scale(.97)}
+.game:hover{border-color:var(--pink);transform:translateY(-3px)}
+.game .emoji{font-size:35px;display:block;margin-bottom:9px}
+.game b{display:block;font-size:15px}
+.game small{color:var(--muted);display:block;margin-top:6px}
+#screen{display:none;background:#21162d;border:1px solid #ffffff20;border-radius:22px;padding:20px;margin-top:20px;min-height:300px}
+#screen h2{text-align:center}
+button{border:0;border-radius:13px;padding:12px 17px;background:var(--pink);color:#271020;font-weight:800;font-size:15px;cursor:pointer;margin:5px}
+button.secondary{background:#ffffff18;color:var(--text);border:1px solid #ffffff28}
+button.gold{background:var(--gold)}
+button:disabled{opacity:.45}
+.options{display:grid;gap:9px;margin:18px 0}
+.options button{background:#ffffff10;color:var(--text);border:1px solid #ffffff24;text-align:left}
+.options button:hover{border-color:var(--pink)}
+.center{text-align:center}
+.question{font-size:20px;font-weight:750;text-align:center;margin:22px 0}
+.feedback{text-align:center;min-height:30px;color:var(--gold);font-weight:700}
+.progress{height:8px;background:#ffffff18;border-radius:10px;overflow:hidden;margin:15px 0}
+.progress div{height:100%;background:var(--pink);width:0;transition:.3s}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff30;background:#130e1d;color:white;font-size:17px;margin:8px 0}
+.cardgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:430px;margin:18px auto}
+.memory{font-size:29px;min-height:70px;background:#49304d;color:white;border:1px solid #ffffff25;border-radius:13px}
+.memory.open{background:#f7d5e6;color:#29172a}
+.memory.matched{background:#315f4a}
+footer{text-align:center;color:#aa98af;font-size:12px;padding:25px}
+.achievement{display:inline-block;background:#ffffff12;border:1px solid #ffffff20;padding:10px;border-radius:12px;margin:5px}
+.hidden{display:none!important}
+.big{font-size:55px;text-align:center}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf{position:absolute;top:-20px;animation:fall 3s linear forwards;font-size:22px}
+@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<header>
+<div class="crown">👑🎮👑</div>
+<h1>SOHOM'S PLAYGROUND</h1>
+<p>The ultimate entertainment zone for one very special birthday boy.</p>
+<p><b>PLAYER 20: SOHOM</b> · Difficulty: Girlfriend-approved 😈</p>
+<div class="stats">
+<span class="pill">⭐ Score: <b id="score">0</b></span>
+<span class="pill">🏆 Achievements: <b id="achievements">0</b>/11</span>
+<span class="pill">🎯 Games played: <b id="played">0</b></span>
+</div>
+</header>
+<main>
+<div class="intro">Welcome, birthday boy. Choose your challenge. No cheating. Your girlfriend may be watching. 👀</div>
+<section class="grid" id="games">
+<div class="game" onclick="start('love')"><span class="emoji">💗</span><b>Our Love Story</b><small>How much do you remember?</small></div>
+<div class="game" onclick="start('marvel')"><span class="emoji">🦸</span><b>Marvel Arena</b><small>Avengers-level knowledge</small></div>
+<div class="game" onclick="start('thrones')"><span class="emoji">🐺</span><b>Game of Thrones</b><small>The North remembers.</small></div>
+<div class="game" onclick="start('emoji')"><span class="emoji">🤯</span><b>Emoji Decoder</b><small>Crack the secret message</small></div>
+<div class="game" onclick="start('scramble')"><span class="emoji">🔤</span><b>Word Scramble</b><small>Unscramble the words</small></div>
+<div class="game" onclick="start('memory')"><span class="emoji">🧠</span><b>Memory Match</b><small>Find all matching pairs</small></div>
+<div class="game" onclick="start('reaction')"><span class="emoji">⚡</span><b>Reaction Test</b><small>How fast are those fingers?</small></div>
+<div class="game" onclick="start('would')"><span class="emoji">🤔</span><b>Would You Rather?</b><small>Impossible choices</small></div>
+<div class="game" onclick="start('ttt')"><span class="emoji">❌</span><b>Tic-Tac-Toe</b><small>Challenge the computer</small></div>
+<div class="game" onclick="start('her')"><span class="emoji">🥹</span><b>How Well Do You Know Her?</b><small>Girlfriend examination!</small></div>
+<div class="game" onclick="start('mystery')"><span class="emoji">🎁</span><b>Mystery Missions</b><small>Random birthday challenges</small></div>
+</section>
+<section id="screen">
+<div class="center"><button class="secondary" onclick="home()">← Back to playground</button></div>
+<div id="content"></div>
+</section>
+</main>
+<footer>Made with an unreasonable amount of love ❤️ · Project Sohom 20</footer>
+<script>
+let score=0,played=0,unlocked=new Set(),timer=null;
+const $=id=>document.getElementById(id);
+function update(){
+$('score').textContent=score;
+$('played').textContent=played;
+$('achievements').textContent=unlocked.size;
+}
+function reward(points=10){
+score+=points;played++;update();confetti();
+}
+function unlock(id){
+if(!unlocked.has(id)){unlocked.add(id);update();return true}
+return false;
+}
+function confetti(){
+const emojis=['✨','💗','⭐','🎉','💛','🎊'];
+for(let i=0;i<24;i++){
+let e=document.createElement('span');e.className='conf';
+e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+'%';
+e.style.animationDelay=Math.random()*.8+'s';
+$('confetti').appendChild(e);setTimeout(()=>e.remove(),4000);
+}
+}
+function show(title,html){
+$('screen').style.display='block';
+$('games').style.display='none';
+$('content').innerHTML='<h2>'+title+'</h2>'+html;
+$('screen').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function home(){
+clearInterval(timer);$('screen').style.display='none';$('games').style.display='grid';update();
+}
+function start(type){
+clearInterval(timer);
+if(type==='love')quiz('💗 OUR LOVE STORY',love,'love');
+if(type==='marvel')quiz('🦸 MARVEL ARENA',marvel,'marvel');
+if(type==='thrones')quiz('🐺 GAME OF THRONES',thrones,'thrones');
+if(type==='her')quiz('🥹 HOW WELL DO YOU KNOW HER?',her,'her');
+if(type==='emoji')emojiGame();
+if(type==='scramble')scramble();
+if(type==='memory')memory();
+if(type==='reaction')reaction();
+if(type==='would')would();
+if(type==='ttt')tic();
+if(type==='mystery')mystery();
+}
+const love=[
+['When did we first meet?',['14 August','12 September','29 September','30 December'],0],
+['Who confessed first?',['Me','You','Iron Man','A dragon'],1],
+['When did we officially become a couple?',['14 August','12 September','29 September','30 December'],2],
+['Where was our first proper romantic moment?',['Library','Hostel canteen','Football field','Airport'],1],
+['What did you do with my bag when we were close friends?',['You hid it','You carried it for me','You threw it','You sold it'],1],
+['What is one of our special relationship nicknames?',['Captain','Babygirl','Your Majesty','Thor'],1],
+['Which song is one of our favourites?',['Yeh Fitoor Mera','Baby Shark','Let It Go','Never Gonna Give You Up'],0],
+['Where did our first kiss happen?',['Hostel canteen','Cinema','Library','Train station'],0]
+];
+const marvel=[
+['Who is also known as Tony Stark?',['Iron Man','Thor','Hulk','Hawkeye'],0],
+['What is Captain America’s shield made primarily from?',['Vibranium','Adamantium','Titanium','Uru'],0],
+['What is Spider-Man’s real name in the MCU?',['Peter Parker','Bruce Banner','Steve Rogers','Peter Quill'],0],
+['Who is the God of Thunder?',['Loki','Thor','Vision','Bucky'],1],
+['What is the name of Tony Stark’s AI in the early films?',['JARVIS','FRIDAY','ULTRON','EDITH'],0],
+['Which team does Iron Man help form?',['Avengers','Fantastic Four','X-Men','Guardians only'],0],
+['What is Captain America’s first name?',['Steve','Sam','Tony','Clint'],0]
+];
+const thrones=[
+['Which house has the words “Winter is Coming”?',['House Stark','House Lannister','House Targaryen','House Tyrell'],0],
+['What is the Stark family’s direwolf symbol?',['Wolf','Dragon','Lion','Deer'],0],
+['What is Daenerys famously called?',['Mother of Dragons','Queen of Wolves','The Red Woman','The Night King'],0],
+['What is the name of Jon Snow’s direwolf?',['Ghost','Grey Wind','Nymeria','Summer'],0],
+['Which family is associated with the phrase “A Lannister always pays his debts”?',['Stark','Lannister','Baratheon','Martell'],1],
+['What is the capital of the Seven Kingdoms?',['King’s Landing','Winterfell','Casterly Rock','Dragonstone'],0]
+];
+const her=[
+['What does she call you?',['Babagrill','Bubbu','Both','All of the above'],3],
+['What is one of her favourite songs?',['Young and Beautiful','Baby Shark','Thunder','Despacito'],0],
+['Which city does she expect to be in during winter vacation?',['Durgapur','Kolkata','Delhi','Mumbai'],1],
+['What was one of your sweet college memories?',['You carrying her bag','Stealing her books','Beating her at chess','Taking her lunch'],0],
+['Which phrase is part of your shared vocabulary?',['Thikache bhai','Winter is coming','Bhul hoygche','All of these'],3],
+['Which fictional world do you both have a connection to?',['Game of Thrones','None','Only cartoons','Cooking shows'],0]
+];
+function quiz(title,questions,id){
+let i=0,correct=0;
+function render(){
+if(i>=questions.length){
+let bonus=correct===questions.length?25:correct*5;
+reward(bonus);let first=unlock(id);
+show(title,`<div class="big">🏆</div><div class="question">Quiz completed!</div><p class="center">You got <b>${correct}/${questions.length}</b> correct!</p><p class="center">${correct===questions.length?'PERFECT SCORE! Someone knows their stuff! 😭':correct>=questions.length/2?'Not bad, birthday boy!':'Ummm... we need to talk. 😂'}</p><p class="center">You earned ${bonus} points.</p><p class="center">${first?'🏅 Achievement unlocked!':''}</p><div class="center"><button onclick="home()">Back to games</button></div>`);
+return;
+}
+let q=questions[i];
+show(title,`<div class="progress"><div style="width:${i/questions.length*100}%"></div></div><p class="center">Question ${i+1} of ${questions.length}</p><div class="question">${q[0]}</div><div class="options">${q[1].map((v,n)=>`<button onclick="answer(${n})">${String.fromCharCode(65+n)}. ${v}</button>`).join('')}</div><div class="feedback" id="feedback"></div>`);
+}
+window.answer=function(n){
+let q=questions[i],buttons=$('content').querySelectorAll('.options button');
+buttons.forEach((b,j)=>{b.disabled=true;if(j===q[2])b.style.borderColor='#91e6b1'});
+if(n===q[2]){correct++;$('feedback').textContent='CORRECT! +5 points ⭐';}
+else $('feedback').textContent='Oops! Correct answer: '+q[1][q[2]]+' 😜';
+setTimeout(()=>{i++;render()},1050);
+};
+render();
+}
+const emojis=[
+['👩‍❤️‍👨🏫','Our college love story'],
+['🦸‍♂️❤️🕷️','Marvel fan'],
+['🐺❄️👑','The King in the North'],
+['🎂2️⃣0️⃣🎉','Happy 20th birthday'],
+['💋🏫❤️','A romantic college memory'],
+['🐉🔥👑','Mother of Dragons']
+];
+function emojiGame(){
+let i=0,correct=0;
+function render(){
+if(i===emojis.length){reward(correct*8+5);unlock('emoji');show('🤯 EMOJI DECODER',`<div class="big">🎉</div><p class="question">You decoded ${correct}/${emojis.length}!</p><div class="center"><button onclick="home()">Back to games</button></div>`);return}
+show('🤯 EMOJI DECODER',`<p class="center">Decode this message!</p><div class="big">${emojis[i][0]}</div><div class="options">${['Our college love story','Marvel fan','The King in the North','Happy 20th birthday','A romantic college memory','Mother of Dragons'].sort(()=>Math.random()-.5).map(x=>`<button onclick="pickEmoji('${x.replace(/'/g,"\\'")}')">${x}</button>`).join('')}</div><div class="feedback" id="feedback">Puzzle ${i+1}/${emojis.length}</div>`);
+}
+window.pickEmoji=function(v){if(v===emojis[i][1]){correct++;$('feedback').textContent='NAILED IT!';}else $('feedback').textContent='Not quite! It was '+emojis[i][1];setTimeout(()=>{i++;render()},900)};
+render();
+}
+const words=[['GIRLFRIEND','GFRLREINDI'],['AVENGERS','VAGNEERS'],['WINTERFELL','TLEWIRNFEL'],['SPIDERMAN','DIPESRMAN'],['BUBBU','UBBUB'],['DRAGON','GONRAD'],['SOHOM','MOSOH']];
+function scramble(){
+let i=0,points=0;
+function render(){
+if(i===words.length){reward(points*5);unlock('scramble');show('🔤 WORD SCRAMBLE',`<div class="big">🧠</div><p class="question">Challenge complete!</p><p class="center">${points}/${words.length} correct!</p><div class="center"><button onclick="home()">Back</button></div>`);return}
+let w=words[i];
+show('🔤 WORD SCRAMBLE',`<p class="center">Unscramble this word · ${i+1}/${words.length}</p><div class="big">${w[1]}</div><input id="word" placeholder="Type your answer..." autocomplete="off"><div class="center"><button onclick="checkWord()">SUBMIT</button></div><div class="feedback" id="feedback"></div>`);
+}
+window.checkWord=function(){let v=$('word').value.trim().toUpperCase();if(v===words[i][0]){points++;$('feedback').textContent='YESSS! +1';}else $('feedback').textContent='The answer was '+words[i][0];setTimeout(()=>{i++;render()},1000)};
+render();
+}
+function memory(){
+let symbols=['❤️','🐺','🕷️','🎂','⭐','🐉','💋','👑'];
+let deck=[...symbols,...symbols].sort(()=>Math.random()-.5);
+let opened=[],matched=0,moves=0;
+show('🧠 MEMORY MATCH',`<p class="center">Find all eight matching pairs!</p><p class="center" id="moves">Moves: 0</p><div class="cardgrid" id="cards"></div>`);
+deck.forEach((s,i)=>{let b=document.createElement('button');b.className='memory';b.textContent='?';b.onclick=()=>{if(b.disabled||opened.length===2)return;b.textContent=s;b.classList.add('open');opened.push({b,s});if(opened.length===2){moves++;$('moves').textContent='Moves: '+moves;if(opened[0].s===opened[1].s){opened.forEach(x=>{x.b.disabled=true;x.b.classList.add('matched')});matched++;opened=[];if(matched===8){reward(30);unlock('memory');setTimeout(()=>show('🧠 MEMORY MASTER',`<div class="big">🏆</div><p class="question">All pairs found in ${moves} moves!</p><div class="center"><button onclick="home()">Back</button></div>`),500)}}else{let pair=opened;setTimeout(()=>{pair.forEach(x=>{x.b.textContent='?';x.b.classList.remove('open')});opened=[]},750)}}};$('cards').appendChild(b)});
+}
+function reaction(){
+show('⚡ REACTION TEST',`<p class="center">Wait for the screen to turn GREEN. Then tap as fast as you can!</p><div class="center"><button class="gold" id="react" style="font-size:22px;padding:30px;width:90%" onclick="reactTap()">START</button></div><div class="feedback" id="result"></div>`);
+let state='idle',startTime=0;
+window.reactTap=function(){
+let b=$('react');
+if(state==='idle'){state='wait';b.textContent='WAIT...';b.style.background='#b84c68';let delay=1500+Math.random()*3500;timer=setTimeout(()=>{state='go';startTime=performance.now();b.textContent='TAP NOW!';b.style.background='#54d889'},delay)}
+else if(state==='wait'){clearTimeout(timer);state='idle';b.textContent='TOO EARLY! TRY AGAIN';b.style.background='var(--pink)'}
+else if(state==='go'){let ms=Math.round(performance.now()-startTime);state='done';b.textContent=ms+' ms';$('result').textContent=ms<250?'INSANE REFLEXES!':ms<400?'Pretty quick!':'Your girlfriend is faster 😂';reward(Math.max(5,30-Math.floor(ms/30)));unlock('reaction');}
+else{state='idle';b.textContent='TRY AGAIN';b.style.background='var(--pink)';$('result').textContent='';}
+};
+}
+const choices=[
+['Spend a day in Winterfell 🐺','Spend a day in Avengers Tower 🦸'],
+['Get unlimited hugs 🤗','Get unlimited pizza 🍕'],
+['Travel through time ⏳','Travel through universes 🌌'],
+['Watch GOT together forever 🐉','Watch Marvel together forever 🕷️'],
+['A surprise handwritten letter 💌','A surprise dream vacation ✈️'],
+['Relive your first kiss 💋','Relive your first hand-holding moment 🥹']
+];
+function would(){
+let i=0;
+function render(){if(i===choices.length){reward(20);unlock('would');show('🤔 WOULD YOU RATHER?',`<div class="big">💗</div><p class="question">Choices made. Your girlfriend will be judging them. 😂</p><div class="center"><button onclick="home()">Back to games</button></div>`);return}
+show('🤔 WOULD YOU RATHER?',`<p class="center">Question ${i+1}/${choices.length}</p><div class="question">Choose your destiny.</div><div class="options"><button onclick="nextWould()">${choices[i][0]}</button><button onclick="nextWould()">${choices[i][1]}</button></div>`);
+}
+window.nextWould=()=>{i++;render()};render();
+}
+function tic(){
+let board=Array(9).fill(''),turn='X',done=false;
+function render(){
+show('❌ TIC-TAC-TOE',`<p class="center">You are ❌ · Computer is ⭕</p><p class="center" id="status">Your turn!</p><div class="cardgrid" id="board" style="grid-template-columns:repeat(3,1fr);max-width:280px"></div><div class="center"><button onclick="tic()">Restart</button></div>`);
+board.forEach((v,i)=>{let b=document.createElement('button');b.className='memory';b.textContent=v||' ';b.onclick=()=>move(i);$('board').appendChild(b)});
+}
+function winner(){for(let [a,b,c] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(board[a]&&board[a]===board[b]&&board[a]===board[c])return board[a];return board.every(Boolean)?'draw':null}
+function move(i){if(done||board[i])return;board[i]='X';let w=winner();if(w){end(w);return}let available=board.map((v,i)=>v?null:i).filter(v=>v!==null);if(available.length){let m=available[Math.floor(Math.random()*available.length)];board[m]='O'}w=winner();if(w)end(w);else render()}
+function end(w){done=true;render();$('status').textContent=w==='X'?'YOU WIN! 🎉':w==='O'?'Computer wins. Rematch? 😈':'Draw!';if(w==='X'){reward(20);unlock('ttt')}else if(w==='draw')reward(5)}
+render();
+}
+const missions=[
+'Send your girlfriend a dramatic royal decree. 👑',
+'Describe your first meeting in exactly five words.',
+'Give your girlfriend a new superhero name.',
+'Send a voice note saying “The King in the North!”',
+'Name three things you love about her. No thinking too long!',
+'Recreate your most dramatic movie dialogue.',
+'Explain why you deserve the title of Best Boyfriend.',
+'Send her a virtual hug. RIGHT NOW. 🤗',
+'Write a tiny poem about your relationship.',
+'Declare your undying loyalty to House Bubbu.'
+];
+function mystery(){
+let shuffled=[...missions].sort(()=>Math.random()-.5),i=0;
+function render(){if(i===shuffled.length){reward(30);unlock('mystery');show('🎁 MYSTERY MISSIONS',`<div class="big">🏆</div><p class="question">All missions completed!</p><div class="center"><button onclick="home()">Back</button></div>`);return}
+show('🎁 MYSTERY MISSIONS',`<p class="center">MISSION ${i+1} / ${shuffled.length}</p><div class="big">🎲</div><div class="question">${shuffled[i]}</div><p class="center">Complete this mission and tap the button.</p><div class="center"><button class="gold" onclick="nextMission()">MISSION COMPLETE ✓</button><button class="secondary" onclick="skipMission()">Skip</button></div>`);
+}
+window.nextMission=()=>{reward(5);i++;render()};
+window.skipMission=()=>{i++;render()};render();
+}
+show('WELCOME, SOHOM!',`<div class="big">🎂</div><div class="question">Your birthday arcade is ready!</div><p class="center">Pick a game above to begin. Every challenge earns points. Collect all 11 achievements to become the LEGENDARY PLAYER.</p><p class="center">P.S. Your girlfriend is the final boss. 😈❤️</p>`);
+</script>
+</body>
+</html>
