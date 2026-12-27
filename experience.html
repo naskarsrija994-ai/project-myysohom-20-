@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b17">
+<title>THE SOHOM EXPERIENCE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100b17;color:#f9eaf0;font-family:Georgia,serif;min-height:100vh}
+:root{--red:#e94c69;--gold:#eacb87;--panel:#211725;--muted:#c5b3c3}
+header{text-align:center;padding:32px 15px 15px}
+.logo{font-size:42px}
+h1{font-size:clamp(30px,8vw,52px);letter-spacing:3px;color:var(--gold);margin:10px 0}
+header p{color:var(--muted);font-size:13px;letter-spacing:2px}
+main{max-width:760px;margin:auto;padding:12px 16px 55px}
+.panel{background:linear-gradient(145deg,#291a2b,#18121e);border:1px solid #72505c;border-radius:17px;padding:23px;margin:14px 0;box-shadow:0 12px 35px #0005}
+.tag{color:var(--red);letter-spacing:3px;font-size:11px;font-weight:bold}
+h2{color:var(--gold);font-size:25px}
+p{line-height:1.75}
+button{background:var(--red);color:white;border:0;border-radius:9px;padding:13px 17px;font-weight:bold;font-size:14px;margin:5px;cursor:pointer}
+button.secondary{background:#ffffff12;border:1px solid #ffffff30}
+button.gold{background:var(--gold);color:#261624}
+button:disabled{opacity:.5}
+input{width:100%;padding:14px;background:#100b17;color:white;border:1px solid #795367;border-radius:9px;font-size:16px;margin:10px 0}
+.center{text-align:center}
+.big{font-size:45px;text-align:center;margin:15px}
+.rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.room{background:#302033;border:1px solid #674457;border-radius:12px;padding:16px;text-align:left;color:white;cursor:pointer}
+.room b{display:block;color:var(--gold);margin-bottom:5px}
+.room small{color:var(--muted)}
+.room:disabled{opacity:.4;cursor:not-allowed}
+.options{display:grid;gap:9px;margin:16px 0}
+.options button{background:#ffffff12;border:1px solid #745264;text-align:left}
+.clue{border-left:3px solid var(--red);padding:10px 15px;background:#ffffff08;margin:12px 0}
+.feedback{color:var(--gold);min-height:27px;text-align:center}
+hr{border:0;border-top:1px solid #ffffff20;margin:20px 0}
+footer{text-align:center;color:#8f7e91;font-size:12px;padding:25px}
+.hidden{display:none!important}
+@media(max-width:430px){.rooms{grid-template-columns:1fr 1fr}.room{padding:12px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🗝️</div>
+<div class="tag">CLASSIFIED INVESTIGATION DIVISION</div>
+<h1>THE SOHOM<br>EXPERIENCE</h1>
+<p>CASE NO. 3012 · TOP SECRET · EYES ONLY</p>
+</header>
+<main>
+<section class="panel center" id="welcome">
+<div class="tag">CONFIDENTIAL MESSAGE RECEIVED</div>
+<div class="big">🕵️‍♂️</div>
+<h2>Welcome, Agent Sohom.</h2>
+<p>An unusual case has been assigned to you.</p>
+<p>Someone has left a trail of memories, mysterious clues and secret messages. Your mission is to investigate every room and discover the truth.</p>
+<p><b>Warning:</b> This investigation may cause excessive smiling, nostalgia and unexpected feelings.</p>
+<button class="gold" onclick="begin()">ACCEPT THE CASE →</button>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div class="tag">AGENT PROFILE</div>
+<h2>AGENT SOHOM · LEVEL 20</h2>
+<p>Case status: <b id="status">Investigation pending</b></p>
+<p>Rooms unlocked: <b id="progress">1 / 7</b></p>
+<p id="agentMessage">Your investigation starts here.</p>
+</div>
+<h2>🗂️ CLASSIFIED ROOMS</h2>
+<div class="rooms" id="rooms"></div>
+</section>
+
+<section id="room" class="panel hidden">
+<div class="center"><button class="secondary" onclick="dashboard()">← CASE FILES</button></div>
+<div id="roomContent"></div>
+</section>
+</main>
+<footer>PROPERTY OF THE HEART · UNAUTHORIZED ACCESS TO FEELINGS IS ENCOURAGED ❤️</footer>
+
+<script>
+let unlocked=1,completed=new Set(),choiceEnding="";
+const rooms=[
+"Agent Sohom","The Investigation","Classified Memories",
+"The Red String Wall","Choose Your Universe","The Confession Room","Final Revelation"
+];
+function begin(){
+$('welcome').classList.add('hidden');
+$('dashboard').classList.remove('hidden');
+renderRooms();
+}
+function $(id){return document.getElementById(id)}
+function dashboard(){
+$('room').classList.add('hidden');
+$('dashboard').classList.remove('hidden');
+renderRooms();
+}
+function renderRooms(){
+$('progress').textContent=unlocked+' / 7';
+$('status').textContent=completed.size===7?'CASE CLOSED':'Investigation in progress';
+$('agentMessage').textContent=completed.size===7?'Agent Sohom, you have discovered everything. ❤️':'More secrets are waiting. Keep investigating.';
+$('rooms').innerHTML=rooms.map((name,i)=>`
+<button class="room" ${i+1>unlocked?'disabled':''} onclick="openRoom(${i})">
+<b>${completed.has(i)?'✅ ':i+1>unlocked?'🔒 ':'📁 '}${name}</b>
+<small>${i+1>unlocked?'Complete previous room to unlock':'Tap to investigate'}</small>
+</button>`).join('');
+}
+function complete(i){
+completed.add(i);
+if(unlocked<7)unlocked=Math.max(unlocked,i+2);
+renderRooms();
+}
+function showRoom(title,html){
+$('dashboard').classList.add('hidden');
+$('room').classList.remove('hidden');
+$('roomContent').innerHTML=`<div class="tag">CLASSIFIED ROOM</div><h2>${title}</h2>${html}`;
+}
+function openRoom(i){
+if(i+1>unlocked)return;
+if(i===0)room1();
+if(i===1)room2();
+if(i===2)room3();
+if(i===3)room4();
+if(i===4)room5();
+if(i===5)room6();
+if(i===6)room7();
+}
+function room1(){
+showRoom('01 · AGENT SOHOM',`
+<div class="big">🕵️‍♂️</div>
+<p>Agent, your identity has been verified.</p>
+<div class="clue"><b>Codename:</b> Bubbu's Favourite Human</div>
+<div class="clue"><b>Special ability:</b> Making one particular girl smile.</div>
+<div class="clue"><b>Weakness:</b> Her hugs, her eyes, and probably her messages.</div>
+<p>Your mission is not to catch a criminal. It is to discover the person behind this investigation.</p>
+<div class="center"><button onclick="complete(0);dashboard()">ACCEPT IDENTITY ✓</button></div>`);
+}
+const questions=[
+['When did the two investigators first meet?',['14 August','12 September','29 September','30 December'],0],
+['Who confessed first?',['She did','Sohom did','Iron Man did','Nobody'],1],
+['When did the relationship officially begin?',['14 August','12 September','29 September','30 December'],2],
+['What did Sohom once offer to carry?',['Her bag','A dragon','Her textbooks forever','A spaceship'],0],
+['Which phrase belongs to their little universe?',['Winter is coming','Thikache bhai','Bhul hoygche','All of these'],3]
+];
+function room2(){
+let n=0,correct=0;
+function render(){
+if(n===questions.length){
+showRoom('02 · INVESTIGATION COMPLETE',`<div class="big">🔎</div><p class="center">Correct clues: ${correct}/${questions.length}</p><p class="center">Every answer tells a tiny part of the story.</p><div class="center"><button onclick="complete(1);dashboard()">UNLOCK NEXT ROOM</button></div>`);
+return;
+}
+let q=questions[n];
+showRoom('02 · THE INVESTIGATION',`<p>Clue ${n+1} of ${questions.length}</p><h3>${q[0]}</h3><div class="options">${q[1].map((v,j)=>`<button onclick="pick(${j})">${v}</button>`).join('')}</div><div class="feedback" id="feedback"></div>`);
+}
+window.pick=function(j){
+if(j===questions[n][2]){correct++;$('feedback').textContent='Correct! The evidence checks out. ❤️'}
+else $('feedback').textContent='Not quite. The memory remains on record. 😏';
+document.querySelectorAll('.options button').forEach(b=>b.disabled=true);
+setTimeout(()=>{n++;render()},900);
+};
+render();
+}
+function room3(){
+showRoom('03 · CLASSIFIED MEMORIES',`
+<p>Three files have been recovered. Open each one.</p>
+<div class="clue"><b>FILE A · THE BEGINNING</b><p>14 August. Two classmates meet. Neither knows how important this ordinary introduction will become.</p></div>
+<div class="clue"><b>FILE B · THE LITTLE THINGS</b><p>Someone takes her bag and says she doesn't have to carry it. A small gesture, a very big memory.</p></div>
+<div class="clue"><b>FILE C · THE MOMENT</b><p>A hand held, a familiar stare, and the beginning of something that feels different from friendship.</p></div>
+<p>Evidence recovered: three memories. One extraordinary story.</p>
+<div class="center"><button onclick="complete(2);dashboard()">ARCHIVE FILES ✓</button></div>`);
+}
+function room4(){
+showRoom('04 · THE RED STRING WALL',`
+<p>Arrange the events in the correct chronological order by selecting them.</p>
+<div id="timeline"></div>
+<p class="feedback" id="timelineFeedback"></p>
+<div class="center"><button onclick="checkTimeline()">CHECK TIMELINE</button></div>`);
+let events=[
+['First meeting · 14 August',1],
+['The confession · 12 September',2],
+['Official relationship · 29 September',3],
+['Sohom turns 20 · 30 December',4]
+];
+let selected=[];
+window.selectEvent=function(n){
+if(selected.includes(n))return;
+selected.push(n);
+$('timeline').innerHTML=events.map((e,i)=>`<button class="secondary" onclick="selectEvent(${i})" ${selected.includes(i)?'disabled':''}>${selected.includes(i)?'✓ ':''}${e[0]}</button>`).join('');
+};
+$('timeline').innerHTML=events.map((e,i)=>`<button class="secondary" onclick="selectEvent(${i})">${e[0]}</button>`).join('');
+window.checkTimeline=function(){
+if(selected.join(',')==='0,1,2,3'){
+$('timelineFeedback').textContent='Timeline verified! The story is in the right order. ❤️';
+complete(3);
+}else $('timelineFeedback').textContent='Not quite! Start with the first meeting and try again.';
+};
+}
+function room5(){
+showRoom('05 · CHOOSE YOUR UNIVERSE',`
+<p>You have discovered a multiverse portal. Two possible adventures await.</p>
+<div class="big">🌌</div>
+<div class="options">
+<button onclick="universe('A')">UNIVERSE A: We meet in a college library.</button>
+<button onclick="universe('B')">UNIVERSE B: We meet in a kingdom beyond the North.</button>
+</div><div id="universeResult"></div>`);
+window.universe=function(v){
+choiceEnding=v;
+$('universeResult').innerHTML=v==='A'?'<div class="clue">You still find each other among ordinary days, shared books and little moments. ❤️</div>':'<div class="clue">A kingdom, a thousand winters and a thousand adventures. Somehow, you still find each other. 🐺</div>';
+$('universeResult').innerHTML+='<p>Different universe. Same favourite person.</p><button onclick="complete(4);dashboard()">CONTINUE THE INVESTIGATION</button>';
+};
+}
+function room6(){
+showRoom('06 · THE CONFESSION ROOM',`
+<div class="big">💌</div>
+<p class="center">Some messages were hidden because they are too important to be ordinary.</p>
+<div class="clue"><b>MESSAGE 01</b><p>I love how you make even the most ordinary college days feel memorable.</p></div>
+<div class="clue"><b>MESSAGE 02</b><p>I love your goofy side, your dramatic side, your emotional side, and all the little things that make you you.</p></div>
+<div class="clue"><b>MESSAGE 03</b><p>Even when we are far away, I still want to be part of your everyday world.</p></div>
+<div class="clue"><b>MESSAGE 04</b><p>Thank you for choosing me, and for making this story ours.</p></div>
+<div class="center"><button onclick="complete(5);dashboard()">SAVE THESE MESSAGES ❤️</button></div>`);
+}
+function room7(){
+showRoom('07 · THE FINAL REVELATION',`
+<div class="big">🔐</div>
+<p class="center">One final password is required.</p>
+<p class="center">Hint: The day you officially became a couple. Use DDMMYYYY.</p>
+<input id="password" placeholder="Enter the secret password" autocomplete="off">
+<div class="center"><button class="gold" onclick="finalUnlock()">UNLOCK THE TRUTH</button></div>
+<div class="feedback" id="finalFeedback"></div>`);
+window.finalUnlock=function(){
+let p=$('password').value.replace(/\D/g,'');
+if(p==='29092026'){
+complete(6);
+finalLetter();
+}else $('finalFeedback').textContent='Access denied. Think of your special date. ❤️';
+};
+}
+function finalLetter(){
+showRoom('CASE CLOSED · THE TRUTH',`
+<div class="big">❤️🌌❤️</div>
+<div class="center">
+<div class="tag">FINAL CLASSIFIED MESSAGE</div>
+<h2>Dear Sohom,</h2>
+</div>
+<p>So... you thought this was just an investigation, didn't you?</p>
+<p>Every clue, every memory, every little detail was leading you to one truth.</p>
+<p>Out of all the universes, all the timelines, all the possible versions of my life... I'm really glad this is the one where I met you.</p>
+<p>From two classmates to something so special, I'm grateful for every little moment that brought us here.</p>
+<p>Happy birthday, my bubbu. Here's to all the universes we haven't explored yet.</p>
+<p class="center"><b>THE END? NEVER. OUR STORY CONTINUES. ❤️</b></p>
+<div class="big">👑</div>
+<div class="center"><button onclick="dashboard()">REVISIT CASE FILES</button></div>`);
+}
+</script>
+</body>
+</html>
