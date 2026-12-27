@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sohom Time Capsule</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --gold:#e8c98c;
+  --cream:#f8eddb;
+  --muted:#c5b6a6;
+  --bg:#100d18;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#342039 0%,#17111f 48%,#0b0a12 100%);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.stars{
+  position:fixed;inset:0;pointer-events:none;opacity:.6;
+  background-image:
+  radial-gradient(1px 1px at 10% 20%,white 99%,transparent),
+  radial-gradient(2px 2px at 80% 30%,#e8c98c 99%,transparent),
+  radial-gradient(1px 1px at 40% 70%,white 99%,transparent),
+  radial-gradient(2px 2px at 90% 85%,white 99%,transparent),
+  radial-gradient(1px 1px at 25% 90%,#e8c98c 99%,transparent);
+  background-size:230px 230px;
+  animation:twinkle 5s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.25}to{opacity:.8}}
+header{text-align:center;padding:70px 20px 35px;position:relative}
+.eyebrow{
+  color:var(--gold);letter-spacing:5px;font-size:10px;
+  text-transform:uppercase;
+}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,12vw,86px);
+  font-weight:500;line-height:.95;margin:22px 0 15px;
+}
+h1 span{color:var(--gold);font-style:italic}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.8}
+.capsule{
+  width:155px;height:155px;margin:35px auto 22px;
+  border:1px solid rgba(232,201,140,.65);
+  border-radius:50%;display:grid;place-items:center;
+  box-shadow:0 0 55px rgba(232,201,140,.15),inset 0 0 35px rgba(232,201,140,.1);
+  animation:float 4s ease-in-out infinite;
+}
+.capsule span{font-size:66px;filter:drop-shadow(0 0 15px #e8c98c)}
+@keyframes float{50%{transform:translateY(-10px)}}
+button{
+  cursor:pointer;font-family:inherit;
+  border:1px solid rgba(232,201,140,.6);
+  background:rgba(232,201,140,.1);color:var(--gold);
+  padding:13px 20px;border-radius:30px;font-size:12px;
+  letter-spacing:1px;transition:.25s;
+}
+button:hover{background:var(--gold);color:#17111f;transform:translateY(-2px)}
+main{max-width:760px;margin:auto;padding:20px 18px 80px}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;text-align:center;font-weight:500;margin:55px 0 8px;
+}
+.section-sub{text-align:center;color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid rgba(232,201,140,.2);
+  border-radius:17px;padding:20px 15px;min-height:145px;
+  text-align:center;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;
+}
+.card .emoji{font-size:29px}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0;font-weight:500}
+.card p{color:var(--muted);font-size:11px;margin:0;line-height:1.5}
+.card button{margin-top:4px;padding:10px 15px;font-size:10px}
+.reveal{
+  display:none;margin-top:12px;padding:18px;
+  background:rgba(232,201,140,.08);
+  border-left:2px solid var(--gold);border-radius:8px;
+  color:var(--cream);font-family:'Cormorant Garamond',serif;
+  font-size:19px;line-height:1.65;text-align:left;
+  white-space:pre-line;
+}
+.reveal.show{display:block;animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.wide{
+  margin-top:15px;padding:25px 22px;border-radius:18px;
+  border:1px solid rgba(232,201,140,.25);
+  background:linear-gradient(135deg,rgba(80,48,69,.4),rgba(255,255,255,.035));
+}
+.wide h3{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:500;margin:0 0 12px;color:var(--gold)}
+.wide p{font-size:13px;line-height:1.9;color:#e4d5c4;margin:0}
+.bucket-list{list-style:none;padding:0;margin:0}
+.bucket-list li{
+  padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);
+  color:#e4d5c4;font-size:13px;line-height:1.5;
+}
+.bucket-list li:last-child{border:0}
+.bucket-list li:before{content:"✦";color:var(--gold);margin-right:12px}
+.future{
+  text-align:center;padding:35px 22px;
+  border:1px solid rgba(232,201,140,.35);border-radius:20px;
+  background:linear-gradient(145deg,rgba(105,67,83,.25),rgba(255,255,255,.025));
+}
+.future .year{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:50px}
+.future p{font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.8;color:#f1e4d5}
+.final{
+  text-align:center;margin-top:70px;padding:35px 20px;
+}
+.final h2{font-family:'Cormorant Garamond',serif;font-size:43px;font-weight:500}
+.final .last{
+  color:var(--gold);font-family:'Cormorant Garamond',serif;
+  font-size:25px;line-height:1.6;margin:25px auto;max-width:570px;
+}
+footer{text-align:center;padding:25px;color:#938495;font-size:10px;letter-spacing:2px}
+hr{border:0;border-top:1px solid rgba(232,201,140,.17);margin:40px 0}
+@media(max-width:480px){
+  .grid{gap:9px}
+  .card{padding:17px 10px;min-height:150px}
+  .card h3{font-size:20px}
+  main{padding-left:14px;padding-right:14px}
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<header>
+  <div class="eyebrow">A message beyond time · Est. 2026</div>
+  <h1>The <span>Sohom</span><br>Time Capsule</h1>
+  <p class="subtitle">Some things are too precious to be left<br>in just one moment of time.</p>
+  <div class="capsule"><span>⌛</span></div>
+  <p class="subtitle">A little collection of yesterday, today,<br>and all the tomorrows I dream of with you.</p>
+  <button onclick="document.getElementById('begin').scrollIntoView({behavior:'smooth'})">
+    UNLOCK YOUR TIME CAPSULE ↓
+  </button>
+</header>
+
+<main id="begin">
+
+  <h2 class="section-title">Letters Across Time</h2>
+  <p class="section-sub">Not every message is meant to be opened at the same moment.<br>Choose one. It's waiting for you.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="emoji">💌</div>
+      <h3>When You Miss Me</h3>
+      <p>For the days distance feels a little too big.</p>
+      <button onclick="reveal('miss')">OPEN LETTER</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🫂</div>
+      <h3>When We're Fighting</h3>
+      <p>A reminder, even on difficult days.</p>
+      <button onclick="reveal('fight')">OPEN LETTER</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌧️</div>
+      <h3>When You're Sad</h3>
+      <p>For when you need a little comfort.</p>
+      <button onclick="reveal('sad')">OPEN LETTER</button>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌷</div>
+      <h3>When You Need Love</h3>
+      <p>In case you ever forget how loved you are.</p>
+      <button onclick="reveal('love')">OPEN LETTER</button>
+    </div>
+
+  </div>
+
+  <div id="miss" class="reveal">Babyyy, if you're reading this because you miss me, then come here. A very tight virtual hug first. 🫂
+
+I know I can't always be beside you, steal your attention, annoy you, or hold your hand whenever I want.
+
+But distance doesn't change where my heart wants to be.
+
+Imagine me sitting beside you, resting my head on your shoulder, stealing your food and saying "thikache bhai" for absolutely no reason.
+
+I miss you too, bubbu. Always remember that. ❤️</div>
+
+  <div id="fight" class="reveal">Hey, you. Yes, YOU.
+
+Maybe we're upset. Maybe we misunderstood each other. Maybe one of us said something stupid.
+
+But please remember that we're on the same team.
+
+I don't want to win against you. I want us to figure things out together.
+
+We are two imperfect people learning how to love each other. Let's never let one bad moment make us forget all our beautiful ones.
+
+I still choose you, babagrill. Even on the difficult days. ❤️</div>
+
+  <div id="sad" class="reveal">My bubbu,
+
+You don't have to pretend to be okay all the time. You don't have to be funny, strong, cheerful, or anything else for me.
+
+You can have bad days. You can be quiet. You can tell me everything or absolutely nothing.
+
+I hope you never feel like you have to face everything alone.
+
+I'm rooting for you, always. And I'm so proud of the person you're becoming. ❤️</div>
+
+  <div id="love" class="reveal">In case nobody has reminded you today:
+
+You are someone's favourite notification.
+
+Someone's favourite person to annoy.
+
+Someone's favourite smile to look at.
+
+Someone's favourite plot twist.
+
+And that someone is ME.
+
+I love your goofy side, your dramatic side, your emotional side, and all the little things that make you YOU.
+
+Never doubt that you're special to me. ❤️</div>
+
+  <hr>
+
+  <h2 class="section-title">Predictions From The Future</h2>
+  <p class="section-sub">My extremely scientific predictions about us.<br>Not guaranteed. But I intend to make them happen. 😌</p>
+
+  <div class="wide">
+    <h3>🔮 Prediction No. 001</h3>
+    <p>We will have at least one argument about something ridiculously silly, and five minutes later we'll be laughing about it.</p>
+  </div>
+  <div class="wide">
+    <h3>🔮 Prediction No. 002</h3>
+    <p>We will take approximately 847 photos together, and you will still say you look bad in every single one.</p>
+  </div>
+  <div class="wide">
+    <h3>🔮 Prediction No. 003</h3>
+    <p>One day, we'll look back at our college memories and say, "How did all of THIS actually happen?"</p>
+  </div>
+  <div class="wide">
+    <h3>🔮 Prediction No. 004</h3>
+    <p>We'll keep creating inside jokes that nobody else understands. And we'll probably laugh at them at the most inappropriate times.</p>
+  </div>
+  <div class="wide">
+    <h3>🔮 Prediction No. 005</h3>
+    <p>There will be many more birthdays, anniversaries, random surprises, and moments where I look at you and think: yep, still my favourite human.</p>
+  </div>
+
+  <hr>
+
+  <h2 class="section-title">Our Future Bucket List</h2>
+  <p class="section-sub">Things I want to experience with you.<br>Not just someday. One day, for real.</p>
+
+  <div class="wide">
+    <ul class="bucket-list">
+      <li>Watch a sunset together without looking at our phones.</li>
+      <li>Go on a proper date where we dress up for each other.</li>
+      <li>Take a million pictures and make a photo album.</li>
+      <li>Have a movie marathon with our favourite Marvel movies.</li>
+      <li>Watch Game of Thrones together and argue about everything.</li>
+      <li>Travel somewhere we've never been before.</li>
+      <li>Celebrate your birthday together in person.</li>
+      <li>Recreate our first hand-holding moment.</li>
+      <li>Have a day where we do absolutely nothing except be together.</li>
+      <li>Keep adding new memories to this list.</li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <h2 class="section-title">A Letter From 2031</h2>
+  <p class="section-sub">Five years from today.<br>Imagine this is a message from the future.</p>
+
+  <div class="future">
+    <div class="year">2031</div>
+    <p>Hey, Sohom.</p>
+    <p>I wonder where you are right now. What are you doing? What has changed? What new dreams have you chased?</p>
+    <p>I hope life has been kind to you. I hope you've grown into someone you're proud of. I hope you still laugh at stupid jokes and remain wonderfully, ridiculously YOU.</p>
+    <p>Do you remember this birthday? The one where I made all these little websites for you because I couldn't be there in person?</p>
+    <p>I hope we have collected so many more memories since then. I hope we've travelled, laughed, fought over silly things, made up, and kept choosing each other.</p>
+    <p>And if you're reading this beside me, please turn around. I probably want a hug.</p>
+    <p>With all my love,<br><strong>the girl who made this capsule for you in 2026. ❤️</strong></p>
+  </div>
+
+  <hr>
+
+  <h2 class="section-title">One Last Secret</h2>
+  <p class="section-sub">You've travelled through the past, the present, and the future.<br>But there's one message left.</p>
+
+  <div class="final">
+    <div style="font-size:48px">🌌</div>
+    <h2>Across Every Universe</h2>
+    <p class="subtitle">Somewhere between all the possibilities,<br>there was this one.</p>
+    <button onclick="reveal('finalmessage')">OPEN THE FINAL MESSAGE</button>
+    <div id="finalmessage" class="reveal" style="text-align:center">
+      Out of all the universes, all the timelines, all the possible versions of my life...
+
+      I'm really glad this is the one where I met you.
+
+      I don't know what every tomorrow holds. I don't know what the future looks like in all its details.
+
+      But I know that meeting you has become one of my favourite parts of my story.
+
+      From two ordinary classmates to this.
+
+      From 14 August to every day that came after.
+
+      From that first hand-holding moment to all the memories we haven't made yet.
+
+      Happy 20th birthday, my favourite human.
+
+      Here's to every universe where I get to find you again.
+
+      I love you, Sohom. ❤️
+    </div>
+  </div>
+
+  <footer>
+    MADE WITH LOVE · SEALED IN 2026 · FOR SOHOM, ALWAYS
+  </footer>
+
+</main>
+
+<script>
+function reveal(id){
+  const item=document.getElementById(id);
+  if(!item)return;
+  item.classList.toggle('show');
+  if(item.classList.contains('show')){
+    setTimeout(()=>item.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+  }
+}
+</script>
+</body>
+</html>
