@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sohom Chronicles | Classified Archive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root{
+--gold:#e9c88c;--paper:#eee4d2;--muted:#9296a6;
+--bg:#090e1b;--panel:#111a2b;--line:#29344a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:var(--bg);color:var(--paper);
+font-family:'Space Grotesk',sans-serif;min-height:100vh;
+}
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+background:
+radial-gradient(ellipse at 50% 0%,#26344d 0%,transparent 55%),
+radial-gradient(ellipse at 100% 80%,#271a2d 0%,transparent 40%);
+}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.45;z-index:-1;
+background-image:radial-gradient(1px 1px at 15% 25%,white 99%,transparent),
+radial-gradient(2px 2px at 65% 15%,#e9c88c 99%,transparent),
+radial-gradient(1px 1px at 80% 75%,white 99%,transparent),
+radial-gradient(1px 1px at 35% 85%,white 99%,transparent);
+background-size:190px 190px}
+.mono{font-family:'DM Mono',monospace}
+.serif{font-family:'Playfair Display',serif}
+header{padding:20px;max-width:900px;margin:auto}
+.topline{display:flex;justify-content:space-between;gap:10px;
+font-size:9px;letter-spacing:2px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px}
+.status{color:#9bc9a9}
+.hero{text-align:center;padding:65px 12px 55px}
+.stamp{display:inline-block;border:1px solid #a65b61;color:#d68c8c;
+padding:8px 15px;transform:rotate(-4deg);font:10px 'DM Mono';letter-spacing:3px}
+.hero h1{font:clamp(42px,10vw,76px) 'Playfair Display';line-height:1.05;margin:28px 0 12px}
+.hero h1 em{color:var(--gold);font-weight:500}
+.hero p{color:var(--muted);font-size:12px;line-height:1.9;max-width:430px;margin:18px auto}
+.orbit{width:145px;height:145px;border:1px solid #6d604c;border-radius:50%;
+margin:35px auto;display:grid;place-items:center;position:relative;
+box-shadow:0 0 50px #d4ad5830,inset 0 0 30px #d4ad5815}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #4d5870;border-radius:50%;inset:13px;transform:rotate(45deg)}
+.orbit:after{inset:-9px;transform:rotate(-35deg)}
+.orbit span{font-size:48px;color:var(--gold)}
+button{background:transparent;border:1px solid var(--gold);color:var(--gold);
+padding:13px 18px;font:10px 'DM Mono';letter-spacing:1.5px;
+cursor:pointer;transition:.25s;border-radius:3px}
+button:hover{background:var(--gold);color:#101522}
+main{max-width:760px;margin:auto;padding:0 17px 60px}
+.section{margin:55px 0}
+.kicker{font:10px 'DM Mono';letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h2{font:clamp(29px,7vw,39px) 'Playfair Display';font-weight:500;margin:12px 0}
+.intro{color:var(--muted);font-size:12px;line-height:1.8}
+.panel{background:linear-gradient(135deg,#182238,#101827);
+border:1px solid var(--line);padding:22px;border-radius:8px;margin:14px 0}
+.panel small{font:9px 'DM Mono';color:var(--gold);letter-spacing:2px}
+.panel h3{font:23px 'Playfair Display';font-weight:500;margin:12px 0}
+.panel p{font-size:13px;line-height:1.85;color:#c7cbd4;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tile{border:1px solid var(--line);background:#111a2b;padding:17px 13px;
+border-radius:7px;min-height:145px}
+.tile .symbol{font-size:25px;margin-bottom:12px}
+.tile h3{font:19px 'Playfair Display';margin:0 0 8px}
+.tile p{font-size:10px;color:var(--muted);line-height:1.6;margin:0 0 13px}
+.tile button{font-size:9px;padding:10px}
+.message{display:none;margin-top:13px;padding:16px;
+background:#0b1220;border-left:2px solid var(--gold);
+font:16px/1.8 'Playfair Display';color:var(--paper);
+white-space:pre-line;animation:fade .5s}
+.message.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.timeline{border-left:1px solid #7b6b4b;margin:25px 0 0 8px;padding-left:23px}
+.event{position:relative;margin-bottom:28px}
+.event:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;
+background:var(--gold);left:-28px;top:5px;box-shadow:0 0 13px var(--gold)}
+.event time{font:10px 'DM Mono';color:var(--gold);letter-spacing:2px}
+.event h3{font:21px 'Playfair Display';margin:7px 0}
+.event p{font-size:12px;line-height:1.8;color:#aeb5c4;margin:0}
+.yeargrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+.year{border:1px solid var(--line);background:#121b2d;padding:17px 7px;
+text-align:center;border-radius:5px}
+.year strong{display:block;font:25px 'Playfair Display';color:var(--gold);margin-bottom:8px}
+.year span{font:9px 'DM Mono';color:var(--muted)}
+.year button{margin-top:12px;font-size:8px;padding:9px 7px;width:100%}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.choice button{flex:1;min-width:100px}
+.futurebox{display:none;margin-top:16px;padding:20px;background:#10192a;
+border:1px solid #7a6745;border-radius:6px}
+.futurebox.show{display:block;animation:fade .5s}
+.futurebox h3{font:24px 'Playfair Display';color:var(--gold)}
+.futurebox p{font:15px/1.9 'Playfair Display';color:#e2d8c7}
+.progress{height:4px;background:#283044;margin:20px 0}
+.progress div{height:100%;width:0;background:var(--gold);transition:width .4s}
+.end{text-align:center;padding:50px 12px 30px;border-top:1px solid var(--line)}
+.end h2{font-size:39px}
+.end p{font-size:12px;color:var(--muted);line-height:1.9}
+.end .final{font:clamp(22px,5vw,30px)/1.7 'Playfair Display';color:var(--gold);margin:30px auto}
+footer{text-align:center;padding:20px;font:9px 'DM Mono';letter-spacing:2px;color:#737d90}
+@media(max-width:430px){.grid{gap:8px}.tile{padding:13px 10px}.yeargrid{gap:6px}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<header>
+<div class="topline mono">
+<span>CHRONOS DIVISION / 2026</span>
+<span class="status">● SYSTEM ONLINE</span>
+</div>
+<div class="hero">
+<div class="stamp">TOP SECRET · EYES ONLY</div>
+<h1>The Sohom<br><em>Chronicles.</em></h1>
+<div class="orbit"><span>⌛</span></div>
+<p>A classified collection of memories, impossible predictions and messages from timelines that haven't happened yet.</p>
+<p class="mono" style="font-size:9px;letter-spacing:2px;color:var(--gold)">FILE NO. 29092026 — SUBJECT: SOHOM</p>
+<button onclick="document.getElementById('archive').scrollIntoView({behavior:'smooth'})">ACCESS THE ARCHIVE ↓</button>
+</div>
+</header>
+
+<main id="archive">
+
+<section class="section">
+<div class="kicker">01 / The discovery</div>
+<h2>Welcome, Agent Sohom.</h2>
+<p class="intro">If you've reached this archive, then someone has left something here specifically for you. Your identity has been verified. Your memories have been indexed. Your future remains classified.</p>
+<div class="panel">
+<small>SUBJECT PROFILE // 001</small>
+<h3>Agent: Sohom</h3>
+<p>Status: Irreplaceable human being.<br>
+Known abilities: Making one particular girl smile, being ridiculously goofy, and occasionally being more dramatic than an entire Marvel movie.<br>
+Special interests: Iron Man, Captain America, Spider-Man, and the North.<br>
+Classification: Someone's favourite person.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="kicker">02 / Historical records</div>
+<h2>The origin files.</h2>
+<p class="intro">Three dates. One unexpected story. A timeline that changed everything.</p>
+<div class="timeline">
+<div class="event">
+<time>14 AUGUST 2026</time>
+<h3>First Contact</h3>
+<p>Two ordinary classmates meet in college. Neither knows how important this introduction will eventually become.</p>
+</div>
+<div class="event">
+<time>12 SEPTEMBER 2026</time>
+<h3>The Confession</h3>
+<p>One of them finally says what the other has been quietly figuring out. A friendship starts becoming something more.</p>
+</div>
+<div class="event">
+<time>29 SEPTEMBER 2026</time>
+<h3>The New Timeline</h3>
+<p>The beginning of us. The day two people officially became each other's person.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="kicker">03 / Memory storage</div>
+<h2>Recovered memories.</h2>
+<p class="intro">Some files have been recovered from the past. Open each one to access its contents.</p>
+<div class="grid">
+<div class="tile">
+<div class="symbol">🎒</div>
+<h3>Evidence A</h3>
+<p>A bag. A little gesture. A very big feeling.</p>
+<button onclick="toggle('memory1')">DECRYPT FILE</button>
+<div class="message" id="memory1">Remember when you took my bag and said I didn't have to carry it?
+
+Maybe it looked like an ordinary little thing to everyone else.
+
+But I remember it. Because sometimes the smallest gestures become the memories we keep replaying.
+
+You were already making me feel cared for before we even knew what we were becoming. ❤️</div>
+</div>
+<div class="tile">
+<div class="symbol">🤝</div>
+<h3>Evidence B</h3>
+<p>The first hand-holding incident.</p>
+<button onclick="toggle('memory2')">DECRYPT FILE</button>
+<div class="message" id="memory2">That first hand-holding moment.
+
+I wonder if you know how many times I've replayed it in my head.
+
+It was such a simple thing, but somehow it made everything feel different.
+
+A tiny moment. An enormous place in my heart.</div>
+</div>
+<div class="tile">
+<div class="symbol">🧪</div>
+<h3>Evidence C</h3>
+<p>Plant Science laboratory records.</p>
+<button onclick="toggle('memory3')">DECRYPT FILE</button>
+<div class="message" id="memory3">The Plant Science lab.
+
+One of those moments when you comforted me and apologised.
+
+I hope you know that I remember not just the big romantic moments, but also the little moments where we tried to understand each other.
+
+That's the stuff I want to keep collecting with you.</div>
+</div>
+<div class="tile">
+<div class="symbol">🎬</div>
+<h3>Evidence D</h3>
+<p>Unclassified collection of silly moments.</p>
+<button onclick="toggle('memory4')">DECRYPT FILE</button>
+<div class="message" id="memory4">The goofy conversations.
+
+The "thikache bhai".
+
+The "fking".
+
+The random drama.
+
+The moments when absolutely nothing makes sense but somehow everything is funny.
+
+Please never stop being this wonderfully ridiculous person.</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="kicker">04 / Temporal navigation</div>
+<h2>The time machine.</h2>
+<p class="intro">Choose a year. Each destination contains a little message from the girl who hopes to keep making memories with you.</p>
+<div class="yeargrid">
+<div class="year"><strong>2026</strong><span>THE BEGINNING</span><button onclick="future(2026)">TRAVEL</button></div>
+<div class="year"><strong>2027</strong><span>THE NEXT CHAPTER</span><button onclick="future(2027)">TRAVEL</button></div>
+<div class="year"><strong>2031</strong><span>FIVE YEARS LATER</span><button onclick="future(2031)">TRAVEL</button></div>
+</div>
+<div class="futurebox" id="futurebox">
+<h3 id="futuretitle"></h3>
+<p id="futuretext"></p>
+</div>
+</section>
+
+<section class="section">
+<div class="kicker">05 / Future simulation</div>
+<h2>Choose our next universe.</h2>
+<p class="intro">The system has generated three possible futures. Select one to view its simulation.</p>
+<div class="choice">
+<button onclick="universe(1)">🌆 THE ADVENTURE</button>
+<button onclick="universe(2)">🏡 THE QUIET LIFE</button>
+<button onclick="universe(3)">🌌 THE FOREVER</button>
+</div>
+<div class="futurebox" id="universebox">
+<h3 id="univtitle"></h3>
+<p id="univtext"></p>
+</div>
+</section>
+
+<section class="section">
+<div class="kicker">06 / The unsent messages</div>
+<h2>Open only when needed.</h2>
+<p class="intro">These messages are designed for specific moments. Save them in your heart for when you need them.</p>
+<div class="grid">
+<div class="tile">
+<div class="symbol">🌙</div>
+<h3>When You Miss Me</h3>
+<p>Distance cannot delete a person from your heart.</p>
+<button onclick="toggle('letter1')">OPEN</button>
+<div class="message" id="letter1">Babyyy, imagine I'm right there beside you. Stealing your food, annoying you, holding your hand and refusing to let you go.
+
+I miss you too. And one day, we'll look back at these days and be glad we made it through them.
+
+Until then, remember that you're loved from wherever I am. ❤️</div>
+</div>
+<div class="tile">
+<div class="symbol">🫂</div>
+<h3>When Life Gets Hard</h3>
+<p>You don't have to be strong every second.</p>
+<button onclick="toggle('letter2')">OPEN</button>
+<div class="message" id="letter2">You don't have to pretend to be okay with me.
+
+You can be tired. You can be quiet. You can have a terrible day.
+
+I hope you never feel like you have to earn my love by being happy all the time.
+
+I'm rooting for you, bubbu. Always.</div>
+</div>
+<div class="tile">
+<div class="symbol">❤️</div>
+<h3>When You Doubt Us</h3>
+<p>A little reminder from me.</p>
+<button onclick="toggle('letter3')">OPEN</button>
+<div class="message" id="letter3">We're not perfect. We'll misunderstand each other sometimes. We'll have days when things aren't easy.
+
+But I hope we keep remembering that we're on the same team.
+
+I don't want to win against you. I want us to understand each other.
+
+I still choose you, babagrill.</div>
+</div>
+<div class="tile">
+<div class="symbol">✨</div>
+<h3>When You Need A Smile</h3>
+<p>A very serious official message.</p>
+<button onclick="toggle('letter4')">OPEN</button>
+<div class="message" id="letter4">OFFICIAL NOTICE:
+
+You are hereby required to smile immediately.
+
+Failure to comply will result in:
+1. One virtual forehead kiss.
+2. Unlimited teasing.
+3. Being called my cutie patootie.
+4. A lifetime sentence of being loved by me.
+
+No appeals accepted. 😌</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="kicker">07 / The future project</div>
+<h2>Things still waiting for us.</h2>
+<div class="panel">
+<small>MISSION LIST // NO EXPIRY DATE</small>
+<ul style="padding-left:18px;color:#c7cbd4;font-size:13px;line-height:2.3">
+<li>Our first proper birthday celebration together.</li>
+<li>A sunset date and a million photographs.</li>
+<li>A Marvel movie marathon.</li>
+<li>Watching Game of Thrones and arguing about the characters.</li>
+<li>Travelling somewhere neither of us has been.</li>
+<li>Recreating our first hand-holding moment.</li>
+<li>Making new inside jokes that nobody else understands.</li>
+<li>Adding so many more chapters to our story.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="kicker">08 / Final security clearance</div>
+<h2>The last locked file.</h2>
+<p class="intro">You've explored the archive. You've travelled through time. There's only one file left to open.</p>
+<div class="panel" style="text-align:center">
+<div style="font-size:38px;margin:10px">🔐</div>
+<small>FILE 000 / ORIGIN UNKNOWN</small>
+<h3>Who created this archive?</h3>
+<p style="margin-bottom:18px">The answer has been hiding in every single file.</p>
+<button onclick="toggle('reveal')">REVEAL THE CREATOR</button>
+<div class="message" id="reveal" style="text-align:center">
+ARCHIVE CREATOR IDENTIFIED.
+
+Not a government agency.
+Not a secret organisation.
+Not a time traveller.
+
+Just one girl.
+
+A girl who met you in college, slowly fell in love with you, remembers the smallest things, and wanted to leave you something that could hold a little piece of her heart.
+
+This entire archive was made for YOU.
+
+Every file. Every memory. Every future.
+
+Because you deserve to know how much you mean to someone.
+</div>
+</div>
+</section>
+
+<section class="end">
+<div class="kicker">FINAL TRANSMISSION / 29092026</div>
+<h2 class="serif">Beyond time.</h2>
+<p>Somewhere between the past we remember and the future we haven't lived...</p>
+<div class="final">
+Out of all the universes, all the timelines, all the possible versions of my life...
+
+I'm really glad this is the one where I met you.
+</div>
+<p>From two ordinary classmates to my favourite person.<br>From the first hello to all the tomorrows I hope we get.</p>
+<p style="color:var(--gold);font:italic 20px 'Playfair Display';margin-top:30px">Happy 20th birthday, my bubbu. ❤️</p>
+<p class="mono" style="font-size:9px;letter-spacing:2px;margin-top:35px">END OF TRANSMISSION</p>
+</section>
+
+</main>
+<footer>CHRONOS DIVISION · ARCHIVE 29092026 · FOREVER CLASSIFIED</footer>
+
+<script>
+function toggle(id){
+const el=document.getElementById(id);
+el.classList.toggle('show');
+if(el.classList.contains('show')){
+setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+}
+}
+function future(year){
+const box=document.getElementById('futurebox');
+const title=document.getElementById('futuretitle');
+const text=document.getElementById('futuretext');
+const data={
+2026:["THE YEAR IT ALL BEGAN","Somewhere in this year, two classmates became something more. There were conversations, little gestures, a confession, and a beginning I never want to forget. If I could revisit one year just to experience those butterflies again, this would be it."],
+2027:["THE NEXT CHAPTER","I hope this year gives us new places to go, new memories to collect, more laughter, more silly arguments, and countless ordinary days that somehow become extraordinary because we're sharing them. I hope we keep growing, separately and together."],
+2031:["FIVE YEARS FROM NOW","I wonder how much we'll have changed by now. I hope you've chased your dreams. I hope we've made beautiful memories. I hope we still laugh at the same ridiculous things. And I hope that when you look at me, you still see the girl who made this little archive for you in 2026."]
+};
+title.textContent=data[year][0];
+text.textContent=data[year][1];
+box.classList.add('show');
+box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function universe(n){
+const data={
+1:["THE ADVENTURE UNIVERSE","We are somewhere new. Exploring streets we've never seen, taking terrible photographs, getting lost, trying new food and making stories that we'll tell for years. Our camera roll is full. Our feet hurt. We're ridiculously happy."],
+2:["THE QUIET LIFE UNIVERSE","It's an ordinary day. Maybe we're doing absolutely nothing. Maybe we're sharing food, watching something, or sitting together without saying much. Nothing spectacular is happening. And somehow, that's exactly what makes it perfect."],
+3:["THE FOREVER UNIVERSE","The years have passed, but the little things remain. The inside jokes. The teasing. The comfort. The way we can make each other laugh. We have a whole collection of memories now, and we're still writing more."]
+};
+document.getElementById('univtitle').textContent=data[n][0];
+document.getElementById('univtext').textContent=data[n][1];
+const box=document.getElementById('universebox');
+box.classList.add('show');
+box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+</body>
+</html>
